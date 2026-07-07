@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission OS - Private Mission Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOCK SCREEN -->
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <div class="logo-circle">A</div>
+      <h1>Mission OS</h1>
+      <p>Private Mission Control</p>
+
+      <input 
+        type="password" 
+        id="pinInput" 
+        placeholder="Enter PIN" 
+        maxlength="8"
+      />
+
+      <button id="unlockBtn">Unlock System</button>
+
+      <p id="pinMessage" class="pin-message"></p>
+      </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <section id="mainApp" class="main-app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="small-logo">A</div>
+        <div>
+          <h2>Mission OS</h2>
+          <p>Mission Control</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+  <a href="#homeSection">Home</a>
+  <a href="#missionSection">Today</a>
+  <a href="#routineSection">Routine</a>
+  <a href="#foodSection">Food</a>
+  <a href="#studySection">Study</a>
+  <a href="#workoutSection">Workout</a>
+  <a href="#strengthSection">Strength</a>
+  <a href="#careerSection">Career</a>
+  <a href="#dreamSection">Dreams</a>
+  <a href="#notesSection">Notes</a>
+  <a href="#scoreSection">Score</a>
+</nav>
+      <button id="lockBtn" class="sidebar-lock">Lock System</button>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+
+      <header class="topbar">
+        <div>
+          <h1>Private Mission Control</h1>
+          <p>Daily life dashboard for discipline, study, workout, and career.</p>
+        </div>
+
+        <div class="top-actions">
+       <div class="system-search">
+  <input id="sectionSearch" type="text" placeholder="Search: food, study, workout, notes..." />
+  <button id="searchBtn">Search</button>
+</div>
+
+<span id="liveDate"></span>
+        </div>
+      </header>
+
+      <section id="homeSection" class="hero-card">
+        <div>
+          <p class="mini-title">Today’s System Status</p>
+          <h2 id="greetingText">Welcome back, Adhri</h2>
+          <p id="nextTaskText">Loading next mission...</p>
+        </div>
+
+        <div class="score-circle">
+          <span id="scoreNumber">0%</span>
+          <small>Discipline</small>
+        </div>
+      </section>
+<section class="quick-status-grid">
+
+  <div class="status-card">
+    <p>Food Plan</p>
+    <h3 id="foodStatus">Active</h3>
+    <span>Follow all meals on time</span>
+  </div>
+
+  <div class="status-card">
+    <p>Study</p>
+    <h3 id="studyStatus">0/5</h3>
+    <span>Daily skill progress</span>
+  </div>
+
+  <div class="status-card">
+    <p>Workout</p>
+    <h3 id="workoutStatus">0/5</h3>
+    <span>Strength mission</span>
+  </div>
+
+  <div class="status-card">
+    <p>Career</p>
+    <h3 id="careerStatus">0/5</h3>
+    <span>Future preparation</span>
+  </div>
+
+  <div class="status-card">
+    <p>Today Score</p>
+    <h3 id="todayStatus">0%</h3>
+    <span>Overall discipline</span>
+  </div>
+
+</section>
+<section id="strengthSection" class="strength-panel">
+
+  <div class="strength-header">
+    <div>
+      <p class="mini-title">Strength Mission</p>
+      <h2>Push-up Progress Tracker</h2>
+      <p>Track your strength progress and your goal of reaching 30 continuous push-ups.</p>
+    </div>
+  </div>
+
+  <div class="strength-grid single-goal">
+
+    <div class="goal-box">
+      <h3>Push-up Goal</h3>
+      <p>Current continuous push-ups</p>
+
+      <div class="goal-input-row">
+        <input id="pushupInput" type="number" min="0" max="30" value="0" />
+        <span id="pushupValue">0/30</span>
+      </div>
+
+      <div class="mini-progress">
+        <div id="pushupFill"></div>
+      </div>
+
+      <small>Target: 30 continuous push-ups</small>
+    </div>
+
+  </div>
+
+</section>
+
+<p id="searchMessage" class="search-message"></p>
+<p id="searchMessage" class="search-message"></p>
+      <main class="dashboard-grid">
+
+        <!-- TODAY MISSION -->
+        <div id="missionSection" class="card big-card">
+          <h2>Today’s Mission</h2>
+          <p class="card-subtitle">Write the main aim for today.</p>
+          <textarea id="missionInput" placeholder="Example: Follow food plan, study Excel, workout properly..."></textarea>
+        </div>
+
+        <!-- DAILY ROUTINE -->
+        <div id="routineSection" class="card">
+          <h2>Daily Routine Checklist</h2>
+          <div id="routineList" class="checklist"></div>
+        </div>
+
+        <!-- FOOD TIMING -->
+        <div id="foodSection" class="card">
+          <h2>Food Timing</h2>
+          <div id="foodList" class="timeline"></div>
+        </div>
+
+        <!-- STUDY TRACKER -->
+        <div id="studySection" class="card">
+          <h2>Study Tracker</h2>
+          <div id="studyList" class="checklist"></div>
+        </div>
+
+        <!-- WORKOUT TRACKER -->
+        <div id="workoutSection" class="card">
+          <h2>Workout Tracker</h2>
+          <div id="workoutList" class="checklist"></div>
+        </div>
+
+        <!-- CAREER TRACKER -->
+        <div id="careerSection" class="card">
+          <h2>Career Tracker</h2>
+          <div id="careerList" class="checklist"></div>
+        </div>
+
+        <!-- DREAM BOARD -->
+        <div id="dreamSection" class="card big-card">
+          <h2>Dream Board</h2>
+          <p class="card-subtitle">Your future targets and dreams.</p>
+          <textarea id="dreamInput" placeholder="Example: Clear B.Com, get a good job, become confident, become stronger, improve your future..."></textarea>       
+        </div>
+
+        <!-- PRIVATE NOTES -->
+        <div id="notesSection" class="card big-card">
+          <h2>Private Notes</h2>
+          <p class="card-subtitle">Normal private notes only. Do not save passwords or sensitive documents here.</p>
+          <textarea id="notesInput" placeholder="Write private thoughts, reminders, or simple notes..."></textarea>
+        </div>
+
+        <!-- DISCIPLINE SCORE -->
+        <div id="scoreSection" class="card score-card">
+          <h2>Discipline Score</h2>
+          <p>Your score increases when you complete tasks.</p>
+
+          <div class="large-score" id="largeScore">0%</div>
+
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+
+          <button id="resetBtn" class="danger-btn">Reset Today</button>
+        </div>
+
+      </main>
+
+    </div>
+
+  </section>
+<button id="goTopBtn" class="go-top-btn">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
